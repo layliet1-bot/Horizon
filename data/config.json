@@ -6,6 +6,9 @@
     "temperature": 0.3,
     "max_tokens": 4096,
     "throttle_sec": 0,
+    "languages": [
+      "zh"
+    ],
     "analysis_concurrency": 3,
     "enrichment_concurrency": 3
   },
@@ -17,13 +20,21 @@
         "threshold": 7.0,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
-      },
       "finance-news": {
         "threshold": 7.0,
         "topic_dedup": true
+      },
+      "world-news": {
+        "threshold": 7.5,
+        "topic_dedup": true
+      },
+      "culture-sports": {
+        "threshold": 5.5,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 4.0,
+        "topic_dedup": false
       }
     }
   },
@@ -68,21 +79,21 @@
         "name": "BBC World News",
         "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
         "enabled": true,
-        "category": "world-global",
-        "profile": "finance-news"
+        "category": "world",
+        "profile": "world-news"
       },
       {
         "name": "Channel NewsAsia (CNA)",
         "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
         "enabled": true,
-        "category": "world-asia",
-        "profile": "finance-news"
+        "category": "world",
+        "profile": "world-news"
       },
       {
         "name": "Financial Times - Global Economy",
         "url": "https://www.ft.com/global-economy?format=rss",
         "enabled": true,
-        "category": "macro-economy",
+        "category": "finance",
         "profile": "finance-news"
       },
       {
@@ -98,68 +109,68 @@
         "url": "https://www.espn.com/espn/rss/news",
         "enabled": true,
         "category": "sports",
-        "profile": "tech-blog"
+        "profile": "culture-sports"
       },
       {
         "name": "BBC Sport",
         "url": "https://feeds.bbci.co.uk/sport/rss.xml",
         "enabled": true,
         "category": "sports",
-        "profile": "tech-blog"
+        "profile": "culture-sports"
       },
       {
         "name": "NASA Astronomy Picture of the Day",
         "url": "https://science.nasa.gov/feed/apod-basic/",
         "enabled": true,
         "category": "astronomy",
-        "profile": "tech-blog"
+        "profile": "culture-sports"
       },
       {
         "name": "DailyArt Magazine",
         "url": "https://www.dailyartmagazine.com/feed/",
         "enabled": true,
-        "category": "art-history",
-        "profile": "tech-blog",
+        "category": "art",
+        "profile": "culture-sports",
         "content_extractor": "trafilatura"
       },
       {
         "name": "Colossal",
         "url": "https://www.thisiscolossal.com/feed/",
         "enabled": true,
-        "category": "visual-art",
-        "profile": "tech-blog",
+        "category": "art",
+        "profile": "culture-sports",
         "content_extractor": "trafilatura"
       },
       {
         "name": "Quanta Magazine",
         "url": "https://www.quantamagazine.org/feed/",
         "enabled": true,
-        "category": "science-math",
-        "profile": "tech-blog",
+        "category": "science-humanities",
+        "profile": "culture-sports",
         "content_extractor": "trafilatura"
       },
       {
         "name": "Smithsonian Magazine",
         "url": "https://www.smithsonianmag.com/rss/latest_articles/",
         "enabled": true,
-        "category": "history-culture",
-        "profile": "tech-blog",
+        "category": "science-humanities",
+        "profile": "culture-sports",
         "content_extractor": "trafilatura"
       },
       {
         "name": "Aeon Essays",
         "url": "https://aeon.co/feed.rss",
         "enabled": true,
-        "category": "humanities",
-        "profile": "tech-blog",
+        "category": "science-humanities",
+        "profile": "culture-sports",
         "content_extractor": "trafilatura"
       },
       {
         "name": "Nature News",
         "url": "https://www.nature.com/nature.rss",
         "enabled": true,
-        "category": "science",
-        "profile": "tech-blog"
+        "category": "science-humanities",
+        "profile": "culture-sports"
       },
       {
         "name": "MIT Technology Review",
@@ -321,13 +332,21 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 25,
     "profile_order": [
       "tech-news",
-      "tech-blog",
-      "finance-news"
+      "finance-news",
+      "world-news",
+      "culture-sports",
+      "tech-blog"
     ],
-    "category_groups": {},
+    "category_groups": {
+      "world": 3,
+      "sports": 2,
+      "astronomy": 1,
+      "art": 2,
+      "science-humanities": 2
+    },
     "default_group": "other",
     "default_group_limit": null
   },
