@@ -340,13 +340,7 @@
       "culture-sports",
       "tech-blog"
     ],
-    "category_groups": {
-      "world": 3,
-      "sports": 2,
-      "astronomy": 1,
-      "art": 2,
-      "science-humanities": 2
-    },
+    "category_groups": {},
     "default_group": "other",
     "default_group_limit": null
   },
