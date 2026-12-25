@@ -68,21 +68,7 @@
         "name": "BBC World News",
         "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
         "enabled": true,
-        "category": "world-europe",
-        "profile": "finance-news"
-      },
-      {
-        "name": "NPR World News",
-        "url": "https://feeds.npr.org/1004/rss.xml",
-        "enabled": true,
-        "category": "world-us",
-        "profile": "finance-news"
-      },
-      {
-        "name": "DW News",
-        "url": "https://rss.dw.com/rdf/rss-en-top",
-        "enabled": true,
-        "category": "world-europe",
+        "category": "world-global",
         "profile": "finance-news"
       },
       {
@@ -90,13 +76,6 @@
         "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
         "enabled": true,
         "category": "world-asia",
-        "profile": "finance-news"
-      },
-      {
-        "name": "Al Jazeera English",
-        "url": "https://www.aljazeera.com/xml/rss/all.xml",
-        "enabled": true,
-        "category": "world-global-south",
         "profile": "finance-news"
       },
       {
@@ -115,6 +94,74 @@
         "content_extractor": "trafilatura"
       },
       {
+        "name": "ESPN Top Headlines",
+        "url": "https://www.espn.com/espn/rss/news",
+        "enabled": true,
+        "category": "sports",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "BBC Sport",
+        "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+        "enabled": true,
+        "category": "sports",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "NASA Astronomy Picture of the Day",
+        "url": "https://science.nasa.gov/feed/apod-basic/",
+        "enabled": true,
+        "category": "astronomy",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "DailyArt Magazine",
+        "url": "https://www.dailyartmagazine.com/feed/",
+        "enabled": true,
+        "category": "art-history",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Colossal",
+        "url": "https://www.thisiscolossal.com/feed/",
+        "enabled": true,
+        "category": "visual-art",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Quanta Magazine",
+        "url": "https://www.quantamagazine.org/feed/",
+        "enabled": true,
+        "category": "science-math",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/rss/latest_articles/",
+        "enabled": true,
+        "category": "history-culture",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Aeon Essays",
+        "url": "https://aeon.co/feed.rss",
+        "enabled": true,
+        "category": "humanities",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Nature News",
+        "url": "https://www.nature.com/nature.rss",
+        "enabled": true,
+        "category": "science",
+        "profile": "tech-blog"
+      },
+      {
         "name": "MIT Technology Review",
         "url": "https://www.technologyreview.com/feed/",
         "enabled": true,
@@ -127,13 +174,6 @@
         "enabled": true,
         "category": "deep-tech",
         "profile": "tech-news"
-      },
-      {
-        "name": "Nature News",
-        "url": "https://www.nature.com/nature.rss",
-        "enabled": true,
-        "category": "science",
-        "profile": "tech-blog"
       },
       {
         "name": "Semianalysis",
@@ -315,27 +355,3 @@
           "template": "blue"
         },
         "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "Horizon生成结果: #{result}\nHorizon日报重要资讯数量: #{important_items}/#{all_items}"
-            },
-            {
-              "tag": "hr"
-            },
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
-      }
-    },
-    "headers": ""
-  },
-  "wechat": {
-    "enabled": false,
-    "languages": null,
-    "chunk_size": 4000
-  }
-}
