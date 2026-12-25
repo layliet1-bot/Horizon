@@ -12,10 +12,7 @@
     "analysis_concurrency": 3,
     "enrichment_concurrency": 3
   },
-  "processing": {
-    "profiles_dir": "profiles",
-    "default_profile": "tech-news",
-    "profile_settings": {
+  "profile_settings": {
       "tech-news": {
         "threshold": 7.0,
         "topic_dedup": true
@@ -25,11 +22,11 @@
         "topic_dedup": true
       },
       "world-news": {
-        "threshold": 7.5,
+        "threshold": 8.0,
         "topic_dedup": true
       },
       "culture-sports": {
-        "threshold": 5.5,
+        "threshold": 7.5,
         "topic_dedup": true
       },
       "tech-blog": {
