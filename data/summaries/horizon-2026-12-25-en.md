@@ -1,85 +1,94 @@
 # Horizon Daily - 2026-12-25
 
-> From 167 items, 13 important content pieces were selected
+> From 165 items, 14 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [Calif Details Zero-Click AirDrop Exploit Chain Originating from TLS Flaw](#item-tech-news-1) ⭐️ 8.0/10
-2. [Backdoor in Upstream Anacron Enables Local Privilege Escalation in Linux Distributions](#item-tech-news-2) ⭐️ 8.0/10
-3. [Arm Hackintosh Runs on System76 Hardware with Custom AMD Metal Driver](#item-tech-news-3) ⭐️ 7.0/10
-4. [Dutch Court Orders Meta to Halt Smart Glasses Sales Over Privacy Concerns](#item-tech-news-4) ⭐️ 7.0/10
-5. [OpenAI Reports Accelerated Model Gains and 2.8x Research Experiment Velocity](#item-tech-news-5) ⭐️ 7.0/10
-6. [Anthropic Procured Over 850 Tons of East Asian Books for AI Training](#item-tech-news-6) ⭐️ 7.0/10
-7. [OpenAI Adds Text-to-Sound Generation to ChatGPT and Codex for Paid Tiers](#item-tech-news-7) ⭐️ 7.0/10
-8. [Tencent Open-Sources Hy4.1 Flash MoE Model for Computer Automation](#item-tech-news-8) ⭐️ 7.0/10
+1. [Backdoor Uncovered in Upstream Anacron Versions 2.3-46 Through 2.3-53](#item-tech-news-1) ⭐️ 8.0/10
+2. [Nvidia to Develop Frontier AI Models and Shift to Hardware Rental Model](#item-tech-news-2) ⭐️ 8.0/10
+3. [Arm Hackintosh Enables Metal Acceleration on AMD RDNA3 GPUs](#item-tech-news-3) ⭐️ 8.0/10
+4. [Researchers Demonstrate Zero-Click AirDrop Attack Chain via TLS Vulnerability](#item-tech-news-4) ⭐️ 8.0/10
+5. [Dutch Court Halts Sales of Meta Smart Glasses in the Netherlands](#item-tech-news-5) ⭐️ 7.0/10
+6. [OpenAI Reports Accelerated Capability Growth and Tracks Recursive AI Research Workflows](#item-tech-news-6) ⭐️ 7.0/10
+7. [Trump to Sign US Legislation Restricting AI Chip Exports to China](#item-tech-news-7) ⭐️ 7.0/10
+8. [Anthropic Procures Over 850 Tons of East Asian Books for AI Training](#item-tech-news-8) ⭐️ 7.0/10
+9. [Tencent Releases and Open-Sources Hy4.1 Flash Model](#item-tech-news-9) ⭐️ 7.0/10
 
 **Financial News**
-1. [U.S. and China Extend Trade Truce for Six Months](#item-finance-news-1) ⭐️ 8.0/10
-2. [Trump Pledges to Sign Stricter AI Chip Export Controls into Law](#item-finance-news-2) ⭐️ 8.0/10
-3. [Tokyo Core Inflation Reaches 18-Month High](#item-finance-news-3) ⭐️ 7.0/10
-4. [ASML to Lobby US Congress Over China Chip Equipment Restrictions](#item-finance-news-4) ⭐️ 7.0/10
-5. [Dreame Shelves IPO and Cuts 10,000 Jobs Ahead of JD.com Bailout](#item-finance-news-5) ⭐️ 7.0/10
+1. [US and China Extend Trade Truce by Six Months](#item-finance-news-1) ⭐️ 8.0/10
+2. [Tokyo Core Inflation Hits 18-Month High](#item-finance-news-2) ⭐️ 7.0/10
+3. [Trump Plans to Sign Bill Restricting AI Chip Exports to China](#item-finance-news-3) ⭐️ 7.0/10
+4. [ASML to Lobby U.S. Congress Over Proposed China Chip Equipment Curbs](#item-finance-news-4) ⭐️ 7.0/10
+5. [Dreame Shelves IPO and Cuts 10,000 Jobs Amid JD.com Bailout](#item-finance-news-5) ⭐️ 7.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [Calif Details Zero-Click AirDrop Exploit Chain Originating from TLS Flaw](https://calif.io/research/airdrop) ⭐️ 8.0/10
+### [Backdoor Uncovered in Upstream Anacron Versions 2.3-46 Through 2.3-53](https://www.openwall.com/lists/oss-security/2026/12/24/12) ⭐️ 8.0/10
 
-Security research group Calif demonstrated a complete zero-click remote exploit chain against Apple AirDrop that begins with a vulnerability during mutual TLS negotiation. The attack compromises target devices over local wireless ranges without requiring user interaction or file acceptance. Alongside the zero-click chain, the researchers demonstrated an attack variant that uses stolen device credentials to impersonate trusted contacts.
-
-hackernews · tech234a · Dec 24, 21:42 · [Discussion](https://news.ycombinator.com/item?id=51043148)
-
-**「AirDrop Architecture」** AirDrop executes local file sharing through a multi-step sequence consisting of device discovery, mutual TLS connection establishment, user transfer authorization, and payload upload over Wi-Fi and Bluetooth links \[tool-1-1\]. Apple addressed the vulnerability underpinning this attack chain under CVE-2026-114015 in an iOS update \[tool-2-2\].
-
-**「Parser Risks and Mitigation」** Commenters focused on the severe risk created by pairing transport-level AirDrop vulnerabilities with downstream parser bugs, such as PDF rendering flaws, to bypass device sandboxes. Users also noted that while enabling Lockdown Mode halts automatic ingestion by requiring explicit approval, the spoofed sender identities still appear convincing on the prompt.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://calif.io/research/airdrop">A full 0-click AirDrop chain from a TLS bug, plus a second attack using...</a></li>
-<li>Apple fixes CVE-2026-114015 linked to 0-click AirDrop chain on iOS 27.3 — The Factum</li>
-
-</ul>
-</details>
-
-**Tags**: `#security`, `#ios`, `#airdrop`, `#vulnerabilities`, `#cryptography`
-
----
-
-<a id="item-tech-news-2"></a>
-### [Backdoor in Upstream Anacron Enables Local Privilege Escalation in Linux Distributions](https://www.openwall.com/lists/oss-security/2026/12/24/12) ⭐️ 8.0/10
-
-A backdoor discovered in upstream anacron versions 2.3-46 through 2.3-53 introduces a local privilege escalation mechanism on affected Linux systems. The vulnerability impacts distributions that packaged the compromised upstream releases, including Ubuntu 26.10, Kali Linux, and Debian testing. Debian stable releases remain unaffected because they ship older package versions prior to 2.3-46.
+A backdoor was discovered in upstream anacron versions 2.3-46 through 2.3-53, enabling root execution of an attacker-provided 4KB payload that matches a hardcoded cryptographic hash. The compromised package versions were shipped in non-stable releases, including Ubuntu 26.10, Kali Linux, and Debian testing or unstable. Debian stable releases remain unaffected because they package older versions of the utility.
 
 hackernews · amlweems · Dec 24, 19:48 · [Discussion](https://news.ycombinator.com/item?id=51041924)
 
-**「Background」** Anacron is a traditional task scheduler used on Linux desktop and laptop systems to run periodic jobs without requiring continuous uptime. The disclosed backdoor, integrated into upstream anacron in December 2025, allows an attacker to run a 4KB payload matching a hardcoded SHA-256 hash with root privileges.
+**「Background」** Anacron is a foundational Unix task scheduler designed to execute periodic jobs on systems that do not run continuously, such as laptops and desktop computers. According to a disclosure on the oss-security mailing list, the upstream change introduced code that monitors \`/tmp\` and executes a specific staged payload as root \[tool-1-2, tool-1-3\].
 
-**「Community Discussion」** Commenters noted that triggering the backdoor requires local write access to \`/tmp\` to place the payload, prompting discussion over why attackers targeted anacron given its primary footprint on desktop and laptop machines rather than servers. Users also confirmed that Ubuntu 26.10 desktop installs the affected package by default and shared file header patterns to identify whether the malicious payload had already run.
+**「Impact」** Deployments running vulnerable distributions—such as Ubuntu 26.10 and Kali Linux—are exposed to local privilege escalation if an attacker can stage the matching payload file on the local filesystem \[tool-2-1\].
+
+**「Community Discussion」** Participants emphasized that while the affected package is installed by default on desktop installations of Ubuntu 26.10 and Debian testing, exploitation is limited by the need to write the specific trigger payload into \`/tmp\`. Commenters also questioned upstream maintenance practices, expressing concern over how an unnecessary, large code change was merged into a long-stable utility without raising suspicion.
 
 <details><summary>References</summary>
 <ul>
+<li><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12">oss - security - backdoor in upstream anacron since Dec 2025</a></li>
+<li><a href="https://techora.ru/news/v-anacron-obnaruzhen-bekdor-dayushchiy-root-2026-12-25">В anacron обнаружен бэкдор, дающий root через баг Debian</a></li>
 <li><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12">oss-security - backdoor in upstream anacron since Dec 2025</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#cybersecurity`, `#linux`, `#open-source`, `#supply-chain-security`
+**Tags**: `#security`, `#open-source`, `#linux`, `#supply-chain`
+
+---
+
+<a id="item-tech-news-2"></a>
+### [Nvidia to Develop Frontier AI Models and Shift to Hardware Rental Model](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda) ⭐️ 8.0/10
+
+Nvidia CEO Jensen Huang announced that the company is expanding into developing frontier AI models while shifting toward a hardware-as-a-service model. Under the proposed strategy, Nvidia will retain ownership of its technology across the supply chain and rent rather than sell chips where end-use or tracking questions arise. The move positions the dominant semiconductor provider in direct competition with its largest frontier model customers.
+
+hackernews · theanonymousone · Dec 24, 11:33 · [Discussion](https://news.ycombinator.com/item?id=51036170)
+
+**「Prior Strategy and Executive Context」** Nvidia had previously operated as a supplier and developer of domain-specific open model families—including Nemotron, Cosmos, and Isaac GR00T—rather than competing directly in closed general-purpose frontier models \[tool-1-2\]. The strategic pivot was outlined during Huang's first interview following his reinstatement as CEO \[tool-2-1\].
+
+**「Commercial and Operational Implications」** Enterprise customers and cloud providers facing regulatory or supply chain scrutiny will be required to lease compute under hardware-as-a-service contracts rather than purchasing GPUs directly.
+
+**「Talent Acquisition and Subscription Model Reactions」** Participants debated whether Nvidia can recruit the specialized research talent needed to train frontier models from incumbents like OpenAI and Anthropic. Commenters also observed that pivoting to renting hardware effectively turns chip-tracking mandates into a recurring subscription revenue engine.
+
+<details><summary>References</summary>
+<ul>
+<li><a href="https://www.youtube.com/shorts/6b0Wd4Ad9Z4">NEW: Jensen Huang Reveals NVIDIA’s New Business Model Nvidia scandal: What’s next for the US tech company? NVIDIA in Brief Nvidia to buy open-source AI platform Hugging Face for $13bn Introducing Frontier AI Model Platforms — Because An AI Model ... Nvidia&#x27;s Jensen Huang Says &#x27;AGI Has Arrived&#x27; and ...</a></li>
+<li><a href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda">Jensen Huang says Nvidia will now be a frontier AI model company</a></li>
+
+</ul>
+</details>
+
+**Tags**: `#nvidia`, `#artificial intelligence`, `#frontier models`, `#hardware`, `#tech industry`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [Arm Hackintosh Runs on System76 Hardware with Custom AMD Metal Driver](https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/) ⭐️ 7.0/10
+### [Arm Hackintosh Enables Metal Acceleration on AMD RDNA3 GPUs](https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/) ⭐️ 8.0/10
 
-Jeff Geerling demonstrated macOS running on third-party Arm hardware paired with a custom Metal driver for discrete AMD GPUs. The experimental setup runs on a System76 Thelio Astra desktop featuring an Ampere Altra processor and discrete graphics cards, including RDNA3-based hardware like the Radeon Pro W7700. Through a custom driver project named Windfall, the workstation achieved functional native Metal GPU compute acceleration on non-Apple Arm silicon.
+Jeff Geerling demonstrated a functional macOS setup running on an Arm-based workstation with hardware-accelerated Metal graphics support on discrete AMD GPUs. Using a native Arm driver named Windfall, the implementation enables Metal graphics and compute pipelines across AMD Polaris, RDNA2, and RDNA3 architectures over standard PCIe slots. The demonstration confirms that non-Apple Arm hardware can execute modern macOS workloads with third-party discrete graphics, defying common assumptions that the Apple Silicon transition had rendered Hackintoshes obsolete.
 
 hackernews · trollied · Dec 24, 15:42 · [Discussion](https://news.ycombinator.com/item?id=51039008)
 
-**「Background」** Apple's transition to Apple silicon ended discrete GPU support on modern Macs and cast doubt on the future of Hackintosh builds once x86 support is phased out. Workstation-grade Arm platforms such as the System76 Thelio Astra offer standard PCIe slots, giving developers a hardware target to experiment with PCIe-attached AMD GPUs under macOS \[tool-1-1, tool-1-3\].
+**「Background」** Hackintosh builds historically relied on x86 PC hardware compatible with macOS Intel releases, but Apple's transition to proprietary Apple Silicon processors and the phaseout of third-party discrete GPU support severely constrained future non-Apple installations. Geerling utilized the System76 Thelio Astra, an Arm workstation equipped with standard PCIe expansion slots, to develop and run the native Arm Metal driver for discrete AMD cards \[tool-1-1, tool-1-3\].
 
-**「Community Discussion」** Participants expressed surprise at seeing Hackintosh efforts survive the transition to Arm, having assumed Apple's proprietary silicon and the phaseout of Intel support would eliminate third-party builds entirely. Commenters also pointed out that writing Metal drivers is particularly challenging due to Apple's lack of public driver specifications, recommending third-party conformance suites like metal2vulkan to validate compatibility.
+**「Impact」** Although building an Arm Hackintosh remains an expensive and unsupported experimental project, the driver provides a proof of concept that modern discrete PCIe graphics can interface with Apple's Metal graphics framework outside official Mac hardware.
+
+**「Community Discussion」** Participants expressed surprise at seeing Hackintosh development survive the shift to Arm, having previously assumed that dropping Intel processors would end non-Apple installations entirely. Others underscored the technical difficulty of writing Metal drivers without public vendor specifications, recommending verification against conformance suites such as metal2vulkan.
 
 <details><summary>References</summary>
 <ul>
@@ -89,244 +98,260 @@ hackernews · trollied · Dec 24, 15:42 · [Discussion](https://news.ycombinator
 </ul>
 </details>
 
-**Tags**: `#hackintosh`, `#arm-architecture`, `#gpu-drivers`, `#metal-api`, `#hardware-hacking`
+**Tags**: `#hackintosh`, `#arm64`, `#gpu-drivers`, `#macos`, `#reverse-engineering`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [Dutch Court Orders Meta to Halt Smart Glasses Sales Over Privacy Concerns](https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/) ⭐️ 7.0/10
+### [Researchers Demonstrate Zero-Click AirDrop Attack Chain via TLS Vulnerability](https://calif.io/research/airdrop) ⭐️ 8.0/10
 
-A Dutch court has ordered Meta to halt sales of its smart glasses in the Netherlands over bystander surveillance and privacy concerns. The ruling determined that camera-equipped eyewear imposes an unfair burden on the public, as bystanders cannot easily distinguish them from regular glasses or detect whether an LED indicates active recording. The decision directly stops local sales of the hardware due to the risk of large-scale, non-consensual filming in public spaces.
+Security researchers at Calif demonstrated a complete zero-click exploit chain against Apple AirDrop that allows arbitrary code execution without user interaction. The attack originates from a vulnerability in Apple's TLS implementation and connects through multiple stages, alongside a separate technique that leverages stolen device credentials. The demonstration confirms that an attacker within wireless range can compromise a targeted device without requiring file acceptance.
 
-hackernews · jacquesm · Dec 24, 11:23 · [Discussion](https://news.ycombinator.com/item?id=51036098)
+hackernews · tech234a · Dec 24, 21:42 · [Discussion](https://news.ycombinator.com/item?id=51043148)
 
-**「Background」** The ruling stems from a November 2026 legal challenge brought by Dutch consumer and digital rights groups seeking an injunction against sales of Meta's AI-enabled eyewear \[tool-1-3\]. Under European data protection laws, including the GDPR, unauthorized surveillance and covert recording face stringent restrictions, which the court found were violated by the glasses' recording capabilities \[tool-1-1, tool-1-2\].
+**「Technical Background」** Apple addressed the underlying vulnerability, tracked as CVE-2026-114015, which enabled the five-step zero-click exploit chain on iOS 27.3 \[tool-1-2\]. AirDrop relies on local wireless connections and custom TLS handshakes to discover nearby devices and authenticate transfer requests \[tool-1-1, tool-1-2\].
 
-**「Community Discussion」** Readers debated the consistency of the ruling, with some noting that Dutch criminal law already prohibits covert public filming while questioning why smart glasses face stricter scrutiny than storefront CCTV or smartphone cameras. Others agreed with the court, emphasizing that ordinary citizens should not be forced to examine passersby's frames to confirm whether recording lights are active.
+**「Community Reactions」** Commenters emphasized that pairing transport-layer discovery bugs with document and PDF parsing flaws creates severe exposure across Apple's operating system. Participants also observed that Lockdown Mode neutralizes the zero-click aspect by forcing an explicit prompt before receiving files, although forged sender identities remain a concern.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://www.yahoo.com/news/world/articles/dutch-court-orders-meta-pull-155929967.html?fr=sycsrp_catchall">Dutch Court Orders Meta to Pull Smart Glasses From Sale in ...</a></li>
-<li><a href="https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns">Dutch court bans sale of Meta smart glasses over personal ...</a></li>
-<li><a href="https://www.reuters.com/legal/government/dutch-groups-ask-court-halt-meta-smart-glasses-sales-over-privacy-concerns-2026-11-26/">Dutch groups ask court to halt Meta smart glasses sales over ...</a></li>
+<li>AirDrop Me If You Can | Calif</li>
+<li>Apple fixes CVE-2026-114015 linked to 0-click AirDrop chain on iOS 27.3 — The Factum</li>
 
 </ul>
 </details>
 
-**Tags**: `#smart glasses`, `#privacy`, `#meta`, `#hardware regulation`, `#wearables`
+**Tags**: `#security`, `#ios`, `#airdrop`, `#vulnerability research`, `#tls`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [OpenAI Reports Accelerated Model Gains and 2.8x Research Experiment Velocity](https://openai.com/index/research-acceleration-jagged-frontier/) ⭐️ 7.0/10
+### [Dutch Court Halts Sales of Meta Smart Glasses in the Netherlands](https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/) ⭐️ 7.0/10
 
-OpenAI updated its research acceleration findings, reporting that its internal capability metric \(ECI\) rose by 22 points in 2026 after a roughly 9-point increase in 2025, evaluated across its latest public models and seven unreleased internal systems. Although researchers expanded their adoption of agentic AI workflows, capability gains varied significantly across different research domains. In the four weeks ending November 24, researcher API cost estimates for agentic tools declined 44% while blended token usage edged up 3%, with internal scientific experiment velocity holding at 2.83 times the 2025 baseline.
+A Dutch court has ordered Meta to halt sales of its smart glasses in the Netherlands over privacy concerns regarding bystander recording in public spaces. The ruling emphasized that the consumer devices resemble ordinary eyewear, unfairly forcing bystanders to scrutinize whether individuals are wearing camera-equipped frames or displaying active indicator LEDs.
 
-telegram · xhqcankao · Dec 24, 12:33
+hackernews · jacquesm · Dec 24, 11:23 · [Discussion](https://news.ycombinator.com/item?id=51036098)
 
-**「Background」** OpenAI began publishing internal research acceleration metrics earlier in 2026 to evaluate how coding agents alter experiment frequency, task complexity, and AI development lifecycles within its own teams \[tool-1-1, tool-1-2\]. The initiative aims to provide empirical observations of recursive self-improvement dynamics to inform AI governance and safety evaluations \[tool-1-1\].
+**「Wearable Surveillance Concerns」** Meta has marketed camera-equipped smart glasses across European markets by integrating recording hardware and LED indicators into standard consumer frame designs \[tool-1-1\]. Dutch legal challenges against the devices have focused on whether wearable public recording violates national and European personal privacy safeguards \[tool-1-1, tool-1-2\].
 
-**「Impact」** The metrics establish that engineering teams can sustain nearly triple their baseline experimental throughput despite a 44% decline in estimated agent API spending, offering concrete operational data for organizations modeling the economics of agent-driven frontier R&amp;D.
+**「Community Reactions」** Commenters noted that Dutch criminal law already restricts secretly recording people in public spaces using concealed equipment or pointing private surveillance cameras at public areas. Others questioned where the legal boundary lies between smart glasses and other common recording devices, such as mobile phones or storefront security cameras.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://openai.com/index/research-acceleration-jagged-frontier/">Research acceleration: The jagged frontier - OpenAI</a></li>
-<li><a href="https://openai.com/index/research-acceleration-view-inside-openai/">Research acceleration: The view inside OpenAI</a></li>
+<li>Dutch court bans sale of Meta smart glasses over personal privacy concerns | Meta | The Guardian</li>
+<li>Meta ordered to halt sales of smart glasses in the Netherlands | Reuters</li>
 
 </ul>
 </details>
 
-**Tags**: `#Artificial Intelligence`, `#OpenAI`, `#AI Research`, `#Machine Learning`
+**Tags**: `#smart glasses`, `#wearable technology`, `#meta`, `#privacy regulation`, `#tech policy`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [Anthropic Procured Over 850 Tons of East Asian Books for AI Training](https://api3.cls.cn/share/article/2572036?sv=8.5.9) ⭐️ 7.0/10
+### [OpenAI Reports Accelerated Capability Growth and Tracks Recursive AI Research Workflows](https://openai.com/index/research-acceleration-jagged-frontier/) ⭐️ 7.0/10
 
-Shipping records and court documents reveal that Anthropic's "Project Panama" book procurement initiative acquired more than 850 tons of physical books from South Korea, Japan, and Taiwan through local procurement partners. Upon arrival in the United States, the books underwent destructive scanning—cutting away the spines and digitizing the pages for AI model training before destroying the physical paper. The consignments included 563.14 tons across 16 batches from Taiwan's United Distribution Co. since November 2024, 165.69 tons \(around 414,000 volumes\) from South Korea's Woongjin Booxen, and 122.16 tons across eight batches from Japan's Nippan IPS.
+OpenAI updated its research acceleration report, showing that its internal OpenAI Empirical Capability Index \(OECI\) gained 22 points in 2026 after rising approximately 9 points in 2025. The index now covers seven previously unreleased internal models alongside recent public models, though OpenAI observed that capability improvements remain uneven across different research domains. Across the four weeks ending November 24, internal researchers' estimated API spend dropped 44% even as blended token usage rose 3% and scientific experiment frequency held steady at 2.83 times the 2025 baseline.
+
+telegram · xhqcankao · Dec 24, 12:33
+
+**「Background」** OpenAI introduced the OECI framework in its "Research acceleration: The jagged frontier" analysis to evaluate model performance trends and understand how autonomous tools reshape technical workflows \[tool-1-1\]. The index tracks empirical benchmarks over time to evaluate internal research velocity and recursive progress in machine learning development \[tool-1-1\].
+
+**「Impact」** OpenAI stated that frontier AI laboratories should face requirements to monitor and publicly disclose standardized metrics tracking recursive self-improvement and research acceleration \[tool-2-1\].
+
+<details><summary>References</summary>
+<ul>
+<li>Research acceleration: The jagged frontier | OpenAI</li>
+<li>Research acceleration: The jagged frontier | OpenAI</li>
+
+</ul>
+</details>
+
+**Tags**: `#artificial intelligence`, `#OpenAI`, `#AI governance`, `#recursive self-improvement`, `#agentic workflows`
+
+---
+
+<a id="item-tech-news-7"></a>
+### [Trump to Sign US Legislation Restricting AI Chip Exports to China](https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military) ⭐️ 7.0/10
+
+US President Donald Trump announced he will sign congressional legislation imposing stricter export controls on sensitive artificial intelligence chips and semiconductor manufacturing equipment destined for China. The bill, passed unanimously by Congress, requires allied nations to curb corresponding equipment sales and mandates that semiconductor companies track physical chips to prevent illicit diversion and smuggling. In response, China's Foreign Ministry pledged counteractions against US export restrictions, while the European Commission stated it is coordinating with member states to protect European interests.
+
+telegram · xhqcankao · Dec 25, 01:55
+
+**「Legislative and Policy Context」** US export controls on advanced computing hardware and fabrication tools have progressively expanded to curb foreign access to cutting-edge artificial intelligence infrastructure \[tool-1-1\]. Congress pushed for codified statutory restrictions despite trade war concerns, aiming to compel executive enforcement and prevent third-party re-exports \[tool-1-3\].
+
+**「Compliance and Supply Chain Impact」** Semiconductor manufacturers and distributors face mandatory compliance obligations to implement hardware-level tracking systems across their supply chains to monitor AI chip shipments and deter illicit transfer channels.
+
+<details><summary>References</summary>
+<ul>
+<li><a href="https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military">Trump says he will approve crackdown on Chinese ... | The Guardian</a></li>
+<li><a href="https://nypost.com/tag/donald-trump/">donald trump | Latest News | New York Post</a></li>
+
+</ul>
+</details>
+
+**Tags**: `#AI Chips`, `#Semiconductors`, `#Tech Policy`, `#Export Controls`
+
+---
+
+<a id="item-tech-news-8"></a>
+### [Anthropic Procures Over 850 Tons of East Asian Books for AI Training](https://api3.cls.cn/share/article/2572036?sv=8.5.9) ⭐️ 7.0/10
+
+Shipping records and court filings indicate Anthropic's data acquisition initiative, codenamed "Project Panama," has sourced more than 850 tons of physical books from South Korea, Japan, and Taiwan. Once imported to the United States, the volumes undergo destructive scanning—having their spines sheared off so unbound pages can be fed through high-speed scanners—to digitize their text for AI training before the paper remains are destroyed. The purchases include 165.69 tons \(approximately 414,000 volumes\) from South Korea's Woongjin Booxen, 122.16 tons from Japan's Nippan IPS, and 563.14 tons across 16 shipments from Taiwan's United Distribution Co.
 
 telegram · xhqcankao · Dec 25, 02:25
 
-**「Background」** The existence of Project Panama emerged through unsealed filings in a class-action copyright lawsuit brought by authors alleging Anthropic used their works without authorization to train AI models \[tool-1-1, tool-1-2\]. The disclosed internal records detailed the company's systematic initiative to acquire bulk physical books, particularly less common titles, and destructively scan them into digital formats \[tool-1-3\].
+**「Background」** Details of Project Panama initially surfaced in unsealed filings from copyright litigation examining how AI developers assemble training datasets for models like Claude \[tool-1-2, tool-1-3\]. In that litigation, Anthropic defended its bulk purchase and destructive scanning of physical books by arguing that digitizing legally acquired print copies constitutes fair use \[tool-1-1, tool-1-3\].
 
-**「Impact」** The mass digitizing strategy became a key test of US copyright law, leading a federal district judge to rule that converting lawfully purchased print copies into digital text for internal training libraries constitutes fair use \[tool-2-1, tool-2-3\].
+**「Impact」** Mass physical book procurement paired with destructive scanning allows model developers to bypass digital licensing negotiations while rapidly ingesting millions of professionally edited, high-quality non-English texts for multilingual training \[tool-2-1\].
 
 <details><summary>References</summary>
 <ul>
 <li>Project Panama - Wikipedia</li>
 <li>Project Panama: How Anthropic secretly destroyed millions of books to train its AI | Euronews</li>
 <li>Are AI companies scanning and destroying millions of books, including rare titles? | Snopes.com</li>
-<li><a href="https://www.latimes.com/entertainment-arts/story/2025-06-25/anthropic-copyrighted-books-ai-fair-use">Copyrighted books are fair use for AI training, judge rules ...</a></li>
-<li><a href="https://www.goodwinlaw.com/en/insights/publications/2025/06/alerts-practices-aiml-district-court-issues-ai-fair-use-decision">District Court Issues AI Fair Use Decision: Using Copyrighted ...</a></li>
+<li><a href="https://arstechnica.com/ai/2025/06/anthropic-destroyed-millions-of-print-books-to-build-its-ai-models/">Anthropic destroyed millions of print books to build its AI models</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#anthropic`, `#artificial intelligence`, `#training data`, `#machine learning`, `#tech industry`
+**Tags**: `#Artificial Intelligence`, `#Anthropic`, `#LLM Training Data`, `#Data Acquisition`
 
 ---
 
-<a id="item-tech-news-7"></a>
-### [OpenAI Adds Text-to-Sound Generation to ChatGPT and Codex for Paid Tiers](https://deploymentsafety.openai.com/sound) ⭐️ 7.0/10
+<a id="item-tech-news-9"></a>
+### [Tencent Releases and Open-Sources Hy4.1 Flash Model](https://mp.weixin.qq.com/s?src=11&amp;amp;timestamp=1798096080&amp;amp;ver=7167) ⭐️ 7.0/10
 
-OpenAI has introduced a native sound generation feature to ChatGPT and Codex for paid users on the Go tier and above, powered by a newly trained text-to-audio model. The system can synthesize sound effects, ambient noise, instrumental music, and speech from text prompts, though it cannot edit pre-existing audio recordings. To address safety risks, the system applies two-stage moderation—recording its lowest overall catch rates on self-harm at 96.3% and sexual content at 96.6%—and embeds Google DeepMind's SynthID watermarks into generated clips.
-
-telegram · zaihuapd · Dec 24, 04:16
-
-**「Background」** OpenAI documented the release through a dedicated system card on its Deployment Safety Hub, detailing the architectural constraints of the new text-to-audio architecture alongside its safety evaluations \[tool-1-1\]. The release marks an expansion of ChatGPT and Codex from text and speech into broader audio synthesis, restricted exclusively to new generations rather than audio manipulation \[tool-1-1\].
-
-**「Impact」** While paid subscribers gain built-in audio prototyping directly inside chat and coding workflows, users cannot deploy the model via an external API or use it for vocal music and voice cloning due to strict safety boundaries \[tool-2-1, tool-2-3\].
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://deploymentsafety.openai.com/sound">Sound System Card - OpenAI Deployment Safety Hub</a></li>
-<li>ChatGPT Sound Generation in Codex: Pricing, Limits and SynthID - i10X News</li>
-<li>ChatGPT and Codex add sound generation on all paid plans, from Go up</li>
-
-</ul>
-</details>
-
-**Tags**: `#OpenAI`, `#Generative AI`, `#Audio Generation`, `#AI Safety`
-
----
-
-<a id="item-tech-news-8"></a>
-### [Tencent Open-Sources Hy4.1 Flash MoE Model for Computer Automation](https://mp.weixin.qq.com/s?src=11&amp;amp;timestamp=1798096080&amp;amp;ver=7167) ⭐️ 7.0/10
-
-Tencent has open-sourced Hy4.1 flash, a multimodal mixture-of-experts model featuring 220 billion total parameters with 12 billion active tokens per step and a 1 million token context window. Designed for office productivity, frontend development, and OS-level computer operation, the model achieves a 74.9% success rate on the OSWorld 2.1 benchmark, marking a 6.8 percentage point gain over Hy4 flash. Tencent maintained existing pricing for the flash tier and simultaneously updated its flagship Hy4 model to reduce unnecessary reasoning steps and token consumption.
+Tencent has released and open-sourced Hy4.1 flash, a multimodal mixture-of-experts model with 220 billion total parameters, 12 billion active parameters per token, and a 1-million-token context window. Designed for office productivity, frontend development, and computer-use agent tasks, the model achieves a 74.9% task success rate on the OSWorld 2.1 benchmark, marking a 6.8 percentage point increase over its predecessor. Tencent retained the same API pricing as Hy4 flash while updating its flagship Hy4 model to curb excessive thinking and decrease token usage at existing rates.
 
 telegram · zaihuapd · Dec 24, 07:34
 
-**「Background」** Tencent's Hy4 lightweight architecture relies on a 42-layer language backbone structured with one dense feed-forward layer, 41 mixture-of-experts layers, and identity Hyper-Connections \(iHC\). This design aims to balance dense parameter capacity with sparse activation to control inference costs on agentic tasks.
+**「Background」** In November 2026, Tencent launched the original Hy4 flash model, establishing the lightweight MoE architecture with 12 billion active parameters and a 1-million-token context window for low-cost, high-speed deployments.
 
-**「Impact」** Developers building agentic desktop automation and document processing workflows gain higher execution reliability across large contexts without incurring higher inference costs or model call fees.
+**「Impact」** Developers building GUI automation and computer-use agents can adopt improved agent performance on OSWorld tasks without incurring higher token inference costs than the previous flash generation.
 
 <details><summary>References</summary>
 <ul>
-<li>GitHub - Tencent-Hunyuan/Hy4-flash · GitHub</li>
-<li>Tencent Open-Sources Hunyuan Hy4.1 flash: 74.9% Success Rate on Computer-Use Tasks, Pricing Unchanged From Previous Generation — BigGo Finance</li>
+<li><a href="https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/">Tencent Launches Hy4 flash to Power High-Speed, Cost ...</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#artificial intelligence`, `#large language models`, `#open source ai`, `#mixture of experts`, `#ai agents`
+**Tags**: `#Artificial Intelligence`, `#Large Language Models`, `#Open Source AI`, `#Computer Use Agents`
 
 ---
 
 ## Financial News
 
 <a id="item-finance-news-1"></a>
-### [U.S. and China Extend Trade Truce for Six Months](https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce) ⭐️ 8.0/10
+### [US and China Extend Trade Truce by Six Months](https://www.ft.com/content/07d20f82-4e8e-45da-98a8-cd3a722f23c5?syn-25a6b1a6=1) ⭐️ 8.0/10
 
-The United States and China have agreed to extend their bilateral trade truce for six months until July, keeping tariff rates lowered and easing export restrictions on critical Chinese rare earth elements.
+The United States and China have agreed to extend their bilateral trade truce under the Busan Agreement by six months to July, according to US Treasury Secretary Scott Bessent.
 
-rss · NPR World News · Dec 24, 06:33
+rss · Financial Times - Global Economy · Dec 24, 05:28
 
-**「Background」** The decision delays the expiration of the Busan Agreement, an interim pact meant to avert economic disruption between the two nations while broader trade negotiations continue.
+**「Background」** The extension postpones the expiration date to July 10, 2027, just weeks before the framework was scheduled to lapse.
 
-**「Impact」** The extension temporarily stabilizes supply chains for U.S. defense and electric vehicle manufacturers by keeping Chinese export restrictions on rare earth minerals suspended through July 10, 2027.
+**「Impact」** The pact keeps existing tariff rates capped and maintains eased export restrictions, temporarily shielding cross-border businesses and supply chains from sudden trade barriers.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://www.abc.net.au/news/2026-12-24/us-says-china-trade-truce-extended-for-six-months/107534346">US says China trade truce extended for six months under Busan ...</a></li>
-<li><a href="https://www.spglobal.com/energy/en/news-research/latest-news/metals/122426-us-china-extend-their-trade-truce-by-six-months-suspending-rare-earth-restrictions">US, China extend their trade truce by six months, suspending ...</a></li>
+<li><a href="https://www.cnn.com/2026/12/23/business/us-china-extend-trade-truce">US and China extend trade truce by another six months - CNN</a></li>
+<li><a href="https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce">US and China agree to extend trade truce for another six ...</a></li>
+<li><a href="https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/">US and China agree on 6-month extension of Busan trade pact</a></li>
+<li><a href="https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce">US and China agree to extend trade truce for another six ...</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#Trade Policy`, `#U.S.-China Relations`, `#Tariffs`, `#Rare Earth Elements`
+**Tags**: `#US-China relations`, `#trade policy`, `#tariffs`, `#global trade`
 
 ---
 
 <a id="item-finance-news-2"></a>
-### [Trump Pledges to Sign Stricter AI Chip Export Controls into Law](https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military) ⭐️ 8.0/10
+### [Tokyo Core Inflation Hits 18-Month High](https://www.channelnewsasia.com/business/core-inflation-in-japans-capital-hits-1-12-year-high-cements-case-more-boj-hikes-6736606) ⭐️ 7.0/10
 
-U.S. President Donald Trump announced he will sign into law legislation tightening export controls on artificial intelligence chips and semiconductor manufacturing equipment to China.
-
-telegram · xhqcankao · Dec 25, 01:55
-
-**「Background」** The measure arrives following unanimous passage by Congress to restrict Beijing's access to sensitive American computing technology amid fragile bilateral trade relations.
-
-**「Impact」** The law directly obligates semiconductor companies to track advanced chips to prevent smuggling and presses allied nations to restrict their own chipmaking equipment exports to China.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military">Trump says he will approve crackdown on Chinese access to ...</a></li>
-<li><a href="https://news.sky.com/story/us-congress-approves-bill-to-tighten-ai-export-controls-amid-nvidia-turmoil-13626660">US Congress approves bill to tighten AI export controls ... | Sky News</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#Semiconductors`, `#Export Controls`, `#US-China Relations`, `#Artificial Intelligence`
-
----
-
-<a id="item-finance-news-3"></a>
-### [Tokyo Core Inflation Reaches 18-Month High](https://www.channelnewsasia.com/business/core-inflation-in-japans-capital-hits-1-12-year-high-cements-case-more-boj-hikes-6736606) ⭐️ 7.0/10
-
-Core consumer inflation in Tokyo reached an 18-month high in December, strengthening expectations for further interest rate hikes by the Bank of Japan.
+Core consumer inflation in Tokyo accelerated to an 18-month high in December, strengthening expectations for further interest rate hikes by the Bank of Japan.
 
 rss · Channel NewsAsia \(CNA\) · Dec 24, 23:41
 
-**「Background」** Tokyo's price data serves as an early indicator of nationwide trends, where core inflation has now remained above the central bank's 2% target for four consecutive months.
-
-**「Impact」** Persistent inflation keeps the Bank of Japan on course to continue raising its benchmark interest rate, which pushes up borrowing costs for Japanese households and businesses.
+**「Background」** Tokyo price figures serve as a leading indicator of nationwide inflation, with annual price growth now exceeding the central bank's 2% target for four consecutive months.
 
 <details><summary>References</summary>
 <ul>
 <li><a href="https://www.reuters.com/markets/asia/core-inflation-japans-capital-accelerates-cements-case-more-boj-hikes-2026-12-24/">Core inflation in Japan&#x27;s capital hits 1-1/2 year high ...</a></li>
-<li><a href="https://money.usnews.com/investing/news/articles/2026-12-24/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes">Core Inflation in Japan&#x27;s Capital Accelerates, Cements Case ...</a></li>
-<li><a href="https://www.bloomberg.com/news/articles/2026-12-24/tokyo-inflation-exceeds-3-keeping-boj-on-track-for-more-hikes">BOJ Maintains Rate Hike Path as Tokyo Inflation Reaches ...</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#Japan Economy`, `#Inflation`, `#Bank of Japan`, `#Monetary Policy`, `#Tokyo CPI`
+**Tags**: `#Japan Economy`, `#Bank of Japan`, `#Inflation`, `#Monetary Policy`, `#Tokyo CPI`
+
+---
+
+<a id="item-finance-news-3"></a>
+### [Trump Plans to Sign Bill Restricting AI Chip Exports to China](https://www.channelnewsasia.com/world/trump-sign-bill-restricting-chinas-access-ai-chips-beijing-warns-countermeasures-6736406) ⭐️ 7.0/10
+
+President Donald Trump announced he will sign legislation restricting China's access to advanced artificial intelligence chips rather than vetoing it, despite warning that the measure will cause problems amid a fragile trade truce.
+
+rss · Channel NewsAsia \(CNA\) · Dec 24, 23:08
+
+**「Background」** Congress moved to tighten export controls following bipartisan concern that sensitive American semiconductor designs and equipment were being improperly diverted to China.
+
+**「Impact」** China's embassy in Washington warned that Beijing will enact resolute countermeasures if the United States weaponizes technology trade controls.
+
+<details><summary>References</summary>
+<ul>
+<li><a href="https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military">Trump says he will approve crackdown on Chinese ... | The Guardian</a></li>
+<li><a href="https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html">Trump says he&#x27;ll sign sweeping AI chips export bill : Report</a></li>
+<li><a href="https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996">Trump to sign bill restricting China ’s access to AI chips ; Beijing ...</a></li>
+
+</ul>
+</details>
+
+**Tags**: `#Semiconductors`, `#US-China Relations`, `#Trade Policy`, `#Artificial Intelligence`
 
 ---
 
 <a id="item-finance-news-4"></a>
-### [ASML to Lobby US Congress Over China Chip Equipment Restrictions](https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html) ⭐️ 7.0/10
+### [ASML to Lobby U.S. Congress Over Proposed China Chip Equipment Curbs](https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html) ⭐️ 7.0/10
 
-Dutch chip equipment maker ASML plans to lobby the U.S. Congress to modify enforcement of the MATCH Act, seeking to maintain case-by-case export licenses rather than face an outright ban. The effort focuses on safeguarding its ability to service advanced lithography systems already operating in China, which can cost up to $100 million per machine.
+Dutch semiconductor equipment maker ASML plans to lobby the U.S. Congress to ease proposed curbs under the MATCH Act, seeking to preserve case-by-case export licenses and maintain chipmaking machines in China worth up to $100 million each.
 
 telegram · xhqcankao · Dec 24, 04:32
 
-**「Background」** The U.S. Congress passed the MATCH Act—legislation targeting hardware exports—to slow China's development of advanced artificial intelligence chips.
+**「Background」** The MATCH Act is proposed U.S. legislation intended to tighten multilateral export controls on advanced artificial-intelligence and semiconductor manufacturing hardware sold to China.
 
-**「Impact」** Semiconductor shares fell following the bill's passage, while ASML cautioned that barring its engineers from maintaining installed tools could accelerate China's efforts to develop domestic alternative equipment.
+**「Impact」** If enacted in its current form, the legislation threatens to penalize international equipment suppliers like ASML and Japan's Tokyo Electron unless their home countries align with U.S. trade restrictions.
 
 <details><summary>References</summary>
 <ul>
-<li>Chip stocks fall after House passes bill tightening AI export controls</li>
-<li><a href="https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html">Chip stocks fall after House passes bill tightening AI export ...</a></li>
+<li><a href="https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html">Dutch oppose proposed U.S. chip curbs on ASML at G20 - CNBC</a></li>
+<li><a href="https://sitem.co/public/summary/10271/the-match-act-a-geopolitical-tinderbox-for-semiconductor-allies-and-china">The MATCH Act : A Geopolitical Tinderbox for Semiconductor... | SiteM</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#Semiconductors`, `#ASML`, `#Export Controls`, `#US-China Trade`
+**Tags**: `#Semiconductors`, `#ASML`, `#Export Controls`, `#Trade Policy`, `#US-China Relations`
 
 ---
 
 <a id="item-finance-news-5"></a>
-### [Dreame Shelves IPO and Cuts 10,000 Jobs Ahead of JD.com Bailout](https://www.reuters.com/business/retail-consumer/how-chinas-dreame-went-2-billion-state-pledges-bailout-2026-12-24) ⭐️ 7.0/10
+### [Dreame Shelves IPO and Cuts 10,000 Jobs Amid JD.com Bailout](https://www.reuters.com/business/retail-consumer/how-chinas-dreame-went-2-billion-state-pledges-bailout-2026-12-24) ⭐️ 7.0/10
 
-Chinese smart appliance maker Dreame has shelved its planned 2027 Hong Kong initial public offering—previously tied to a 70 billion yuan valuation—and cut roughly 10,000 jobs within four months as it turns to e-commerce giant JD.com for a bailout.
+Chinese smart appliance maker Dreame has shelved its planned 2027 Hong Kong initial public offering—following an earlier valuation of about 70 billion yuan—and turned to e-commerce firm JD.com for a bailout, Reuters reported citing people familiar with the matter. Over the past four months, the company reportedly reduced its workforce by roughly 10,000 to around 13,000 employees while shutting down ventures in automotive, satellite, and aviation technology.
 
 telegram · zaihuapd · Dec 24, 10:17
 
-**「Background」** The startup had aggressively expanded into electric vehicles, satellites, and aviation relying on 14.2 billion yuan in pledges across 23 local government-backed funds, but it faced immediate cash-flow shortages and creditor demands once municipal investment approvals tightened in June.
-
-**「Impact」** The rescue will see JD.com inject capital to stabilize Dreame's core manufacturing operations while the hardware maker dismantles its non-core automotive and aerospace ventures.
+**「Background」** Dreame's rapid expansion had been funded largely by 14.2 billion yuan in pledges across 23 local-government-backed investment funds, but municipal capital dried up and triggered debt collections after state-level fund approval rules tightened in mid-2026.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://finance.sina.com.cn/wm/2026-12-22/doc-inkezefm7147253.shtml">俞浩认错！京东决定救追觅__财经头条</a></li>
+<li>Exclusive-How China&#x27;s Dreame went from $2 billion in state pledges to bailout</li>
 
 </ul>
 </details>
 
-**Tags**: `#Dreame`, `#Venture Capital`, `#Corporate Bailout`, `#China Tech`, `#JD.com`
+**Tags**: `#Dreame`, `#Venture Capital`, `#Corporate Restructuring`, `#IPO`, `#JD.com`
 
 ---
 
